@@ -14,11 +14,13 @@ Now, visit http://localhost:9999/events  (assuming you've already ran `bolton st
 ```sh
 bolton wrap aws s3 ls s3://bolton-demo/test.txt
 ```
-Now, visit http://localhost:9999/events, you'll notice a few interesting things about the `aws cli`, it:
+Now, visit http://localhost:9999/events, you should see something like the screenshot below and notice a few interesting things about the `aws cli`, it:
 * spends about 300ms in loading shared libraries, such as `/usr/lib/python3.5/lib-dynload/_json.cpython-35m-x86_64-linux-gnu.so` (may vary in your system)
 * spawns the `uname` command, probably to figure out the processor's architecture
 * attempts to communicate with the AWS [instance metadata](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html) endpoint, if you're not using EC2 this will fail, but it most likely take `1 second` to fail
 * finally connects and issues the HTTP request to S3, now you can see that `aws s3 ls` maps to a `GET /?prefix=test.txt&delimiter=%2F&encoding-type=url` 
+
+![aws s3 ls](https://github.com/taktakhq/bolton-public/blob/master/imgs/aws_s3_ls_annotated.png)
 
 3. see how your application works:
 ```sh
