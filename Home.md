@@ -17,7 +17,42 @@ docker run -p 9999:9999 -it taktak/bolton-demo bash
 
 ### Start Bolton
 
-Once you have bolton downloaded, start bolton using `bolton start`, then open your web browser to http://localhost:9999/ and follow directions there. Alternatively you can continue reading [add data](https://github.com/taktakhq/bolton-public/wiki/Add-data)
+Once you have bolton downloaded, start bolton using `bolton start`, then open your web browser to http://localhost:9999/ and follow directions there. Alternatively continue reading...
+
+## Adding data 
+You can easily add data to Bolton by stating the application through `bolton wrap <cmd>`. Here are a few examples:
+
+1. see how `curl` works:
+```sh
+bolton wrap curl -L https://www.google.com
+```
+Now, visit http://localhost:9999/events  (assuming you've already ran `bolton start`) and you should be able to see a number of different events, such as the `curl` process starting, loading of necessary shared libraries, socket connect/close with network summary stats, as well as full details of the HTTP transaction (note that we're using HTTPS, no certs and no proxy!). 
+* Hover over events to see a description of the event type (each event icon maps to an event type)
+* Click on an event to expand it and look at more details 
+![expanded event](https://github.com/taktakhq/bolton-public/blob/master/imgs/expanded_event.png)
+* Click on any field value on the expanded event to add a filter (added to the filter list on the right hand panel)
+* Filters can be added/edited/removed directly from the filter panel 
+
+2. see how the `aws s3` cli works:
+```sh
+bolton wrap aws s3 ls s3://bolton-demo/test.txt
+```
+Now, visit http://localhost:9999/events, you should see something like the screenshot below and notice a few interesting things about the `aws cli`, it:
+* spends about 300ms in loading shared libraries, such as `/usr/lib/python3.5/lib-dynload/_json.cpython-35m-x86_64-linux-gnu.so` (may vary in your system)
+* spawns the `uname` command, probably to figure out the processor's architecture
+* attempts to communicate with the AWS [instance metadata](http://docs.aws.amazon.com/AWSEC2/latest/UserGuide/ec2-instance-metadata.html) endpoint, if you're not using EC2 this will fail, but it most likely take `1 second` to fail
+* finally connects and issues the HTTP request to S3, now you can see that `aws s3 ls` maps to a `GET /?prefix=test.txt&delimiter=%2F&encoding-type=url` 
+
+![aws s3 ls](https://github.com/taktakhq/bolton-public/blob/master/imgs/aws_s3_ls_annotated.png)
+
+3. see how your application works:
+```sh
+bolton wrap <you application command here>
+```
+ 
+## How it works
+`bolton wrap` simply sets a few environment variables and calls the given command, similarly to how `time` would run it. The key environment variable set is `LD_PRELOAD=/tmp/bolton/libwrap.so` which instructs the dynamic linker/loaded to load `libwrap.so` before loading any other libraries. This allows `libwrap.so` to interpose certain methods of interest, such as `connect`, `accept`, `SSL_read` etc. 
+
 
 
 
