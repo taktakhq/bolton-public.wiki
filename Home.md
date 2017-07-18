@@ -17,7 +17,12 @@ For best results we recommend using:
 
 ### Direct Download
 
-Grab bolton from http://dl.taktak.io/linux/v0.1a/bolton (curl -o bolton http://dl.taktak.io/linux/v0.1a/bolton) and chmod 755 ./bolton.
+Download and run:
+```sh
+curl -o bolton http://dl.taktak.io/linux/v0.1a/bolton
+chmod 755 ./bolton
+./bolton start
+```
 
 ### Docker container
 
@@ -59,7 +64,7 @@ bolton wrap <you application command here>
 ```
  
 ## How it works
-`bolton wrap` simply sets a few environment variables and calls the given command, similarly to how `time` would run it. The key environment variable set is `LD_PRELOAD=/tmp/bolton/libwrap.so` which instructs the dynamic linker/loaded to load `libwrap.so` before loading any other libraries. This allows `libwrap.so` to interpose certain methods of interest, such as `connect`, `accept`, `SSL_read` etc. 
+`bolton wrap` simply sets a few environment variables and calls the given command, similarly to how `time` would run it. The key environment variable set is `LD_PRELOAD=/tmp/bolton/libwrap.so` which instructs the dynamic linker/loaded to load `libwrap.so` before loading any other libraries. This allows `libwrap.so` to interpose certain methods of interest, such as `connect`, `accept`, `SSL_read` etc. Once methods of interest are invoked `libwrap.so` generates events and sends them to `bolton`, listening on `localhost:12345`. By decoupling the components there can be a single `bolton` running on a host and multiple (or all) running applications with `libwrap.so` preloaded. This approach also fits well in the world of containers; `bolton` running on the host (or a container per host) while each containerized application preloads `libwrap.so`
 
 
 ## Uninstall 
