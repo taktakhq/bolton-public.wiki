@@ -5,7 +5,13 @@ Developers spend more time running other people's code than their own. However, 
 
 ## Getting Started
 
-Bolton is available via two methods, direct download for Linux x86-64 systems, or a Docker container. The Docker container comes with a few pre-installed items that make it easier to demo, but both options should work equally well. For best results we recommend using:
+Bolton is available via two methods, direct download for Linux x86-64 systems, or a Docker container. The Docker container comes with a few pre-installed items that make it easier to demo, but both options should work equally well. 
+
+### System Requirements
+* GNU Linux x86-64, (ie glibc 2.4+ based system, if your system is newer than 2007 you're good)
+* Chrome / Firefox 
+
+For best results we recommend using:
 1. Ubuntu 16.04LTS (system we actively build/test on, CI/CD for others coming soon)
 2. Chrome or Firefox (IE support is coming soon)
 
