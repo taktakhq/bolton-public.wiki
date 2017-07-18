@@ -54,5 +54,11 @@ bolton wrap <you application command here>
 `bolton wrap` simply sets a few environment variables and calls the given command, similarly to how `time` would run it. The key environment variable set is `LD_PRELOAD=/tmp/bolton/libwrap.so` which instructs the dynamic linker/loaded to load `libwrap.so` before loading any other libraries. This allows `libwrap.so` to interpose certain methods of interest, such as `connect`, `accept`, `SSL_read` etc. 
 
 
+## Uninstall 
+Bolton creates temp and log files in `/tmp/bolton`, to uninstall please run the following commands:
 
+```sh
+rm /path/to/bolton
+rm -rf /tmp/bolton
+```
 
