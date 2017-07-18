@@ -35,7 +35,7 @@ Now, visit http://localhost:9999/events  (assuming you've already ran `bolton st
 * Click on any field value on the expanded event to add a filter (added to the filter list on the right hand panel)
 * Filters can be added/edited/removed directly from the filter panel 
 
-2. see how the `aws s3` cli works:
+2. now, let's see how the `aws s3` cli works:
 ```sh
 bolton wrap aws s3 ls s3://bolton-demo/test.txt
 ```
