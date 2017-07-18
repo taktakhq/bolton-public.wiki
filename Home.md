@@ -17,7 +17,7 @@ For best results we recommend using:
 
 ### Direct Download
 
-Grab bolton from http://dl.taktak.io/linux/bolton (curl -o bolton http://dl.taktak.io/linux/bolton) and chmod 755 ./bolton.
+Grab bolton from http://dl.taktak.io/linux/v0.1a/bolton (curl -o bolton http://dl.taktak.io/linux/v0.1a/bolton) and chmod 755 ./bolton.
 
 ### Docker container
 
