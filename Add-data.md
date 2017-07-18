@@ -7,6 +7,7 @@ bolton wrap curl -L https://www.google.com
 Now, visit http://localhost:9999/events  (assuming you've already ran `bolton start`) and you should be able to see a number of different events, such as the `curl` process starting, loading of necessary shared libraries, socket connect/close with network summary stats, as well as full details of the HTTP transaction (note that we're using HTTPS, no certs and no proxy!). 
 * Hover over events to see a description of the event type (each event icon maps to an event type)
 * Click on an event to expand it and look at more details 
+![expanded event](https://github.com/taktakhq/bolton-public/blob/master/imgs/expanded_event.png)
 * Click on any field value on the expanded event to add a filter (added to the filter list on the right hand panel)
 * Filters can be added/edited/removed directly from the filter panel 
 
