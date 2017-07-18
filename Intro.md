@@ -1,4 +1,3 @@
-## Intro 
 
 Bolton is an edge analytics system that enables real time querying of all applications' data in motion, such as full HTTP/S payloads, network traffic, shared libraries, metrics, logs etc. Bolton helps you find the right information, and allows you to search, alert, report, analyze and forward off your application's data in flight.
 
